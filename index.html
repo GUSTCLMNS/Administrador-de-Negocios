@@ -34,12 +34,12 @@ button:disabled{opacity:.35;cursor:default}
 .botones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .botones .ancho{grid-column:1/-1}
 .link{border:0;text-decoration:underline;font-size:.85rem;padding:10px}
-.clientas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;margin-bottom:20px}
-.clientas button{border:0;border-radius:18px;padding:6px 2px;font-size:.85rem}
-.clientas button[aria-pressed=true]{background:var(--crema)}
+.clientes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;margin-bottom:20px}
+.clientes button{border:0;border-radius:18px;padding:6px 2px;font-size:.85rem}
+.clientes button[aria-pressed=true]{background:var(--crema)}
 .anillo{width:72px;height:72px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--choc) calc(var(--n)*36deg),var(--linea) 0)}
 .anillo span{width:60px;height:60px;border-radius:50%;background:var(--crema);display:grid;place-items:center;font:italic 500 1.5rem "Playfair Display",Georgia,serif}
-.clientas b{display:block;font-weight:500;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.clientes b{display:block;font-weight:500;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .barra{height:4px;border-radius:4px;background:var(--linea);margin:5px 14px 2px;overflow:hidden}
 .barra i{display:block;height:100%;background:var(--choc)}
 form{background:var(--crema);border-radius:22px;padding:16px;margin-top:12px;display:grid;gap:10px}
@@ -129,6 +129,7 @@ body{font-size:1rem!important}
 .bola{position:fixed;z-index:40;width:20px;height:20px;border-radius:50%;background:var(--rosa);pointer-events:none}
 .cuenta{font:700 1.1rem ui-monospace,monospace;margin-top:6px}
 #entrada{position:fixed;inset:0;z-index:19;background:var(--nude);display:flex;flex-direction:column;justify-content:center;gap:16px;padding:32px}
+#entrada{overflow:auto;justify-content:safe center}#entrada label{display:block;margin-bottom:8px}.wsp{display:block;margin:8px auto;background:#25d366;color:#fff}
 </style>
 </head>
 <body>
@@ -149,12 +150,12 @@ body{font-size:1rem!important}
   <button class="ancho" id="enviar"></button>
   <p class="aviso ancho" id="estado" aria-live="polite" hidden></p>
   <a class="wa ancho" id="wa" target="_blank" rel="noopener" hidden></a>
-  <button class="link ancho" id="borrar">Borrar clienta</button>
+  <button class="link ancho" id="borrar">Borrar cliente</button>
 </div>
 <p class="aviso" id="aviso" hidden>No se pudo guardar en este teléfono. Los cambios se perderán al cerrar.</p>
 <section id="perfil">
 <h2>Perfil</h2>
-<label>Cambiar foto de la clienta<input type="file" id="fotoP" accept="image/*"></label>
+<label>Cambiar foto del cliente<input type="file" id="fotoP" accept="image/*"></label>
 <form id="visita">
   <label>Servicios realizados<input id="vs" required maxlength="80"></label>
   <label>Dinero gastado (RD$)<input id="vm" type="number" min="0" step="1" required inputmode="numeric"></label>
@@ -172,13 +173,13 @@ body{font-size:1rem!important}
 <h2>Ranking del año</h2>
 <select id="ano" aria-label="Año"></select>
 <ol id="ranking"></ol>
-<h2>Mis clientas</h2>
-<div class="clientas" id="lista"></div>
-<button id="nueva">Agregar clienta</button>
+<h2>Mis clientes</h2>
+<div class="clientes" id="lista"></div>
+<button id="nueva">Agregar cliente</button>
 <form id="form" hidden>
   <label>Nombre<input id="fn" required maxlength="40" autocomplete="off"></label>
   <label>WhatsApp (opcional)<input id="ft" type="tel" placeholder="809 000 0000"></label>
-  <button class="lleno">Guardar clienta</button>
+  <button class="lleno">Guardar cliente</button>
 </form>
 <h2>Respaldo</h2>
 <div class="botones">
@@ -242,8 +243,8 @@ async function enviar(){
 }
 function pintar(){
   const c=actual(),n=c?c.n:0;
-  $('nombre').textContent=c?c.nombre:'Tu clienta';
-  $('msg').textContent=c?mensaje(n):'Agrega tu primera clienta para empezar.';
+  $('nombre').textContent=c?c.nombre:'Tu cliente';
+  $('msg').textContent=c?mensaje(n):'Agrega tu primer cliente para empezar.';
   $('sellos').replaceChildren(...Array.from({length:10},(_,i)=>{
     const s=el('div','sello'+(i===9?' fin':i<n?' on':''));
     if(i<n)s.append(el('div','una'));else if(i===9)s.textContent='gratis';
@@ -255,7 +256,7 @@ function pintar(){
     $('wa').textContent='Abrir el chat de '+c.nombre;
     $('wa').href=`https://wa.me/${c.tel}?text=${encodeURIComponent(texto(c))}`;
     if(c.id+'-'+c.n!==clave){clave=c.id+'-'+c.n;$('estado').hidden=$('wa').hidden=true;preparar(c,clave)}
-    $('borrar').textContent=porBorrar?`Toca otra vez para borrar a ${c.nombre}`:'Borrar clienta';
+    $('borrar').textContent=porBorrar?`Toca otra vez para borrar a ${c.nombre}`:'Borrar cliente';
   }
   $('lista').replaceChildren(...d.c.map(x=>{
     const b=el('button');b.setAttribute('aria-pressed',x===c);
@@ -296,8 +297,8 @@ $('archivoR').onchange=async e=>{
     const x=JSON.parse(await f.text());
     if(!Array.isArray(x.c)||!x.c.every(c=>c&&typeof c.id==='number'&&typeof c.nombre==='string'&&c.nombre&&/^\d*$/.test(c.tel)&&Number.isInteger(c.n)&&c.n>=0&&c.n<=10))throw 0;
     pendiente=x;$('confirmarR').hidden=false;
-    $('confirmarR').textContent=`Reemplazar mis clientas por las ${x.c.length} del respaldo`;
-    $('estadoR').textContent='Se borrarán las que tienes ahora.';
+    $('confirmarR').textContent=`Reemplazar mis clientes por los ${x.c.length} del respaldo`;
+    $('estadoR').textContent='Se borrarán los que tienes ahora.';
   }catch(err){$('estadoR').textContent='Ese archivo no es un respaldo válido.'}
 };
 $('confirmarR').onclick=()=>{d=pendiente;clave='';guardar();pintar();$('confirmarR').hidden=true;$('estadoR').textContent='Respaldo cargado.'};

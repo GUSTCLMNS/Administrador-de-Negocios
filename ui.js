@@ -2,7 +2,7 @@
 const main=document.querySelector('main'),logo=$('logo').closest('h1');
 const vista=(id,...n)=>{const s=el('section','vista');s.id='v-'+id;s.append(...n);main.append(s);return s};
 const titulo=t=>el('h2','',t);
-const tarjeta=document.querySelector('.tarjeta'),rank=$('ano').previousElementSibling,clientas=$('lista').previousElementSibling,resp=$('guardarR').parentElement,respT=resp.previousElementSibling;
+const tarjeta=document.querySelector('.tarjeta'),rank=$('ano').previousElementSibling,clientes=$('lista').previousElementSibling,resp=$('guardarR').parentElement,respT=resp.previousElementSibling;
 const entrar=el('button','lleno','Abrir menú');entrar.onclick=()=>ir('menu');
 vista('inicio',logo,entrar);
 const volver=el('button','','‹ Volver');volver.id='volver';volver.onclick=()=>history.back();main.prepend(volver);
@@ -16,7 +16,7 @@ config:['Configuración','<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 1
 const menu=el('div','menu');
 for(const [k,[n,p]] of Object.entries(iconos)){const b=el('button');b.setAttribute('aria-label',n);b.title=n;b.innerHTML='<svg viewBox="0 0 24 24">'+p+'</svg>';b.onclick=()=>ir(k);menu.append(b)}
 vista('menu',menu);
-vista('clientes',$('aviso'),clientas,$('lista'),$('nueva'),$('form'));
+vista('clientes',$('aviso'),clientes,$('lista'),$('nueva'),$('form'));
 const split=el('div'),datos=el('details');split.id='split';datos.id='datos';
 vista('perfil',split,tarjeta,$('acciones'),datos,$('perfil'));
 vista('ranking',rank,$('ano'),$('ranking'));
@@ -35,7 +35,7 @@ function mostrar(){
 }
 function ir(k){location.hash=k}
 onhashchange=mostrar;mostrar();
-$('nueva').textContent='+';$('nueva').setAttribute('aria-label','Agregar clienta');
+$('nueva').textContent='+';$('nueva').setAttribute('aria-label','Agregar cliente');
 datos.innerHTML='<summary>Información personal</summary><form><label>Nombre<input name="nombre" required maxlength="40"></label><label>WhatsApp<input name="tel" type="tel"></label><label>Notas<textarea name="notas" rows="3"></textarea></label><button class="lleno">Guardar datos</button></form>';
 const fd=datos.querySelector('form'),campos=fd.elements;
 let visto=null;

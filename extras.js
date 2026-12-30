@@ -76,7 +76,7 @@ const bien=c=>c&&typeof c.id==='number'&&typeof c.nombre==='string'&&c.nombre&&/
 $('archivoR').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;$('confirmarR').hidden=true;
   try{const x=JSON.parse(await f.text());if(!Array.isArray(x.c)||!x.c.every(bien))throw 0;pendiente=x;
-    $('confirmarR').hidden=false;$('confirmarR').textContent=`Reemplazar mis clientas por las ${x.c.length} del respaldo`;$('estadoR').textContent='Se borrarán las que tienes ahora.';
+    $('confirmarR').hidden=false;$('confirmarR').textContent=`Reemplazar mis clientes por los ${x.c.length} del respaldo`;$('estadoR').textContent='Se borrarán los que tienes ahora.';
   }catch(x){$('estadoR').textContent='Ese archivo no es un respaldo válido.'}
 };
 $('confirmarR').onclick=async()=>{

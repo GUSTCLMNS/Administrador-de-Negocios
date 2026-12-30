@@ -15,9 +15,9 @@ velo.onclick=()=>velo.hidden=true;document.body.append(velo,casa);
 $('v-inicio').querySelector('button').remove();
 /* Agenda */
 const v=el('section','vista');v.id='v-agendar';document.querySelector('main').append(v);
-const form=el('form');form.innerHTML='<div class="elige"><label>Clienta<select name="cid" required></select></label><button type="button" name="mas" aria-label="Agendar clienta nueva">+</button></div><div class="nueva" hidden><label>Nombre de la clienta nueva<input name="nom" maxlength="40"></label><label>WhatsApp (opcional)<input name="cel" type="tel" placeholder="809 000 0000"></label></div><label>Día<input name="fecha" type="date" required></label><label>Hora<input name="hora" type="time" required></label><label>Servicios por realizarse<input name="serv" required maxlength="80"></label><button class="lleno">Agendar cita</button><p class="aviso"></p>';
+const form=el('form');form.innerHTML='<div class="elige"><label>Cliente<select name="cid" required></select></label><button type="button" name="mas" aria-label="Agendar cliente nuevo">+</button></div><div class="nueva" hidden><label>Nombre de la cliente nuevo<input name="nom" maxlength="40"></label><label>WhatsApp (opcional)<input name="cel" type="tel" placeholder="809 000 0000"></label></div><label>Día<input name="fecha" type="date" required></label><label>Hora<input name="hora" type="time" required></label><label>Servicios por realizarse<input name="serv" required maxlength="80"></label><button class="lleno">Agendar cita</button><p class="aviso"></p>';
 const F=form.elements,zona=form.querySelector('.nueva');
-const modo=si=>{zona.hidden=!si;F.cid.disabled=si;F.nom.required=si;F.mas.textContent=si?'×':'+';F.mas.setAttribute('aria-label',si?'Elegir clienta existente':'Agendar clienta nueva')};
+const modo=si=>{zona.hidden=!si;F.cid.disabled=si;F.nom.required=si;F.mas.textContent=si?'×':'+';F.mas.setAttribute('aria-label',si?'Elegir cliente existente':'Agendar cliente nuevo')};
 F.mas.onclick=()=>{modo(zona.hidden);if(!zona.hidden)F.nom.focus()};
 const msg=form.querySelector('p'),lista=el('div'),libre=el('form');
 libre.innerHTML='<b>Horarios de cada día (separa con comas; vacío = cerrado)</b><label>Lunes<input name="h1"></label><label>Martes<input name="h2"></label><label>Miércoles<input name="h3"></label><label>Jueves<input name="h4"></label><label>Viernes<input name="h5"></label><label>Sábado<input name="h6"></label><button type="button" name="guardarH">Guardar horarios</button><label>Desde el día<input name="desde" type="date"></label><button class="lleno">Compartir espacios disponibles</button><p class="aviso"></p>';
@@ -50,7 +50,7 @@ function agenda(){
 }
 form.onsubmit=e=>{e.preventDefault();const f=F.fecha.value,h=F.hora.value;
   const nueva=!zona.hidden,nom=F.nom.value.trim();let cid=Number(F.cid.value);
-  if(nueva?!nom:!de(cid))return msg.textContent=nueva?'Escribe el nombre.':'Toca + para agendar una clienta nueva.';
+  if(nueva?!nom:!de(cid))return msg.textContent=nueva?'Escribe el nombre.':'Toca + para agendar una cliente nuevo.';
   if(!new Date(f+'T12:00').getDay())return msg.textContent='Los domingos no se trabaja.';
   if(A().some(x=>x.fecha===f&&x.hora===h&&x.estado!=='falto'))return msg.textContent='Ya hay una cita a esa hora.';
   if(nueva){
